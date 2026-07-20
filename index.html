@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shofe Ragodos — Full-Stack Web Developer</title>
+  <meta name="description" content="Portfolio of Shofe Ragodos, a BSIT student and aspiring full-stack developer." />
+
+  <!-- Google Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (utility/code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- App root: everything inside is controlled by Vue -->
+  <div id="app">
+
+    <!-- ============ SKIP LINK (Accessibility) ============ -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ============ NAVIGATION ============ -->
+    <header class="site-header" :class="{ 'is-scrolled': isScrolled }">
+      <nav class="navbar" aria-label="Primary navigation">
+        <a href="#hero" class="logo" @click="closeMenu">
+          <span class="logo-bracket">&lt;</span>Shofe Ragodos<span class="logo-bracket">/&gt;</span>
+        </a>
+
+        <ul class="nav-links" :class="{ 'is-open': isMenuOpen }">
+          <li v-for="link in navLinks" :key="link.id">
+            <a :href="'#' + link.id"
+               class="nav-link"
+               :class="{ 'is-active': activeSection === link.id }"
+               @click="closeMenu">
+              <span class="nav-index">{{ link.tag }}</span>{{ link.label }}
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-controls">
+          <button class="theme-toggle" @click="toggleTheme" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+            <svg v-if="!isDark" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg v-else class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button class="menu-toggle" @click="toggleMenu" :class="{ 'is-open': isMenuOpen }" aria-label="Toggle navigation menu" :aria-expanded="isMenuOpen">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+
+      <!-- ============ HERO SECTION ============ -->
+      <section id="hero" class="hero section-alt">
+        <canvas id="node-canvas" class="node-canvas" aria-hidden="true"></canvas>
+
+        <div class="container hero-grid">
+          <div class="hero-copy fade-in">
+            <p class="eyebrow"><span class="status-dot"></span>terminal://status — online</p>
+            <h1 class="hero-title">
+              Hi, I'm <span class="text-accent">Shofe Ragodos</span>
+            </h1>
+            <p class="hero-subtitle">{{ intro }}</p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary" @click="closeMenu">
+                View Projects
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#contact" class="btn btn-outline" @click="closeMenu">Contact Me</a>
+            </div>
+          </div>
+
+          <div class="hero-visual fade-in">
+            <div class="profile-frame">
+              <div class="profile-placeholder" role="img" aria-label="Profile photo placeholder for Shofe Ragodos">
+                
+                              <img 
+                  src="/tataedoy.jpg"
+                  alt="Shofe Ragodos"
+                  class="avatar" 
+                >
+
+              </div>
+              <div class="profile-badge">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+                Open to opportunities
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+          <span>scroll</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+      </section>
+
+      <!-- ============ ABOUT SECTION ============ -->
+      <section id="about" class="section">
+        <div class="container">
+          <p class="section-eyebrow">// about</p>
+          <h2 class="section-title">Who I Am</h2>
+
+          <div class="about-grid">
+            <div class="about-text fade-in">
+              <p>{{ about }}</p>
+            </div>
+
+            <div class="about-facts fade-in">
+              <div class="fact-card" v-for="fact in aboutFacts" :key="fact.label">
+                <div class="fact-icon" v-html="fact.icon"></div>
+                <div>
+                  <p class="fact-label">{{ fact.label }}</p>
+                  <p class="fact-value">{{ fact.value }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS SECTION ============ -->
+      <section id="skills" class="section section-alt">
+        <div class="container">
+          <p class="section-eyebrow">// skills</p>
+          <h2 class="section-title">What I Work With</h2>
+          <p class="section-lead">A toolkit spanning software development and hands-on network administration.</p>
+
+          <div class="skills-grid">
+            <div class="skill-card fade-in" v-for="skill in skills" :key="skill.name">
+              <div class="skill-icon" v-html="skill.icon"></div>
+              <h3 class="skill-name">{{ skill.name }}</h3>
+              <p class="skill-desc">{{ skill.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS SECTION ============ -->
+      <section id="projects" class="section">
+        <div class="container">
+          <p class="section-eyebrow">// projects</p>
+          <h2 class="section-title">Selected Work</h2>
+          <p class="section-lead">A few builds from my ongoing journey into full-stack development.</p>
+
+          <div class="projects-grid">
+            <article class="project-card fade-in" v-for="project in projects" :key="project.title">
+              <div class="project-image" :style="{ background: project.gradient }">
+                <span class="project-image-icon" v-html="project.icon"></span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">{{ project.title }}</h3>
+                <p class="project-desc">{{ project.description }}</p>
+                <ul class="tech-tags">
+                  <li v-for="tech in project.tech" :key="tech">{{ tech }}</li>
+                </ul>
+                <div class="project-actions">
+                  <a :href="project.github" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+                    Code
+                  </a>
+                  <a :href="project.demo" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
+                    Live Demo
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT SECTION ============ -->
+      <section id="contact" class="section section-alt">
+        <div class="container">
+          <p class="section-eyebrow">// contact</p>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-lead">Have an opportunity, a project, or just want to talk tech? My inbox is open.</p>
+
+          <div class="contact-grid">
+            <div class="contact-info fade-in">
+              <a class="contact-item" href="tel:+639150415223">
+                <span class="contact-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                </span>
+                <div>
+                  <p class="contact-label">Phone</p>
+                  <p class="contact-value">{{ contact.phone }}</p>
+                </div>
+              </a>
+
+              <a class="contact-item" :href="'mailto:' + contact.email">
+                <span class="contact-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4V4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                </span>
+                <div>
+                  <p class="contact-label">Email</p>
+                  <p class="contact-value">{{ contact.email }}</p>
+                </div>
+              </a>
+
+              <div class="social-links">
+                <a v-for="social in socials" :key="social.name" :href="social.url" class="social-icon" target="_blank" rel="noopener" :aria-label="social.name" v-html="social.icon"></a>
+              </div>
+            </div>
+
+            <form class="contact-form fade-in" @submit.prevent="submitForm" novalidate>
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" v-model="form.name" required placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" v-model="form.email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" v-model="form.message" rows="5" required placeholder="Tell me about your project or opportunity..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" :disabled="formStatus === 'sending'">
+                <span v-if="formStatus === 'idle'">Send Message</span>
+                <span v-else-if="formStatus === 'sending'">Sending…</span>
+                <span v-else-if="formStatus === 'sent'">Message Sent ✓</span>
+              </button>
+
+              <p v-if="formStatus === 'sent'" class="form-note success">Thanks! I'll get back to you soon.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="#hero" class="logo">
+            <span class="logo-bracket">&lt;</span>SR<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p class="footer-tagline">Building things, one commit at a time.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a v-for="link in navLinks" :key="link.id" :href="'#' + link.id">{{ link.label }}</a>
+        </nav>
+
+        <div class="footer-social">
+          <a v-for="social in socials" :key="social.name" :href="social.url" class="social-icon" target="_blank" rel="noopener" :aria-label="social.name" v-html="social.icon"></a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; {{ currentYear }} Shofe Ragodos. All rights reserved.</p>
+        <p class="footer-credit">Built with HTML, CSS &amp; JavaScript (Vue 3)</p>
+      </div>
+    </footer>
+
+    <!-- ============ SCROLL TO TOP ============ -->
+    <button class="scroll-top" :class="{ 'is-visible': isScrolled }" @click="scrollToTop" aria-label="Scroll to top">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
+  </div>
+
+  <!-- Vue 3 (global build via CDN — no build step required) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
